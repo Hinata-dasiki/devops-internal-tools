@@ -1,0 +1,30 @@
+{
+  "appName": "StellarixCRM-Dashboard",
+  "version": "2.1.0",
+  "environment": "production",
+  "api": {
+    "baseUrl": "http://10.0.1.55:8080/api/v1",
+    "timeout": 5000,
+    "retryAttempts": 3
+  },
+  "auth": {
+    "jwtSecret": "Stellarix_JWT_Secret_88219!",
+    "tokenExpiry": 3600
+  },
+  "mailService": {
+    "provider": "smtp",
+    "host": "mail.stellarix.icu",
+    "port": 25,
+    "secure": false,
+    "auth": {
+      "user": "admin@stellarix.icu",
+      "pass": "Admin_Mail_Pass_8821!"
+    },
+    "defaultFrom": "noreply@stellarix.icu",
+    "adminAlerts": "admin@stellarix.icu"
+  },
+  "featureFlags": {
+    "newUI": true,
+    "betaSignup": false
+  }
+}

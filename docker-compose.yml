@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  webapp:
+    image: stellarix/internal-dashboard:latest
+    container_name: stellarix_web_prod
+    restart: always
+    ports:
+      - "80:3000"
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=db
+      - REDIS_URL=redis://cache:6379
+      # SMTP Configuration for Email Notifications
+      - SMTP_HOST=mail.stellarix.icu
+      - SMTP_PORT=25
+      - SMTP_USER=admin@stellarix.icu
+      - SMTP_PASS=Admin_Mail_Pass_8821!
+    depends_on:
+      - db
+      - cache
+
+  db:
+    image: mysql:5.7
+    container_name: stellarix_db
+    environment:
+      MYSQL_ROOT_PASSWORD: Stellarix_Root_Pass_2026!
+      MYSQL_DATABASE: users_prod
+    volumes:
+      - db_data:/var/lib/mysql
+
+  cache:
+    image: redis:alpine
+    container_name: stellarix_redis
+    command: redis-server --requirepass "redis-secret-key-9921"
+
+volumes:
+  db_data:
